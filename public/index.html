@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">✓</span> TaskFlow</a>
+    <span class="api-status" id="apiStatus">Connecting to API...</span>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Manage your tasks.</h1><p class="muted">Plan your day, track progress, and get things done.</p></div>
+      <button class="primary-btn" id="addTaskBtn">＋ Add New Task</button>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span class="stat-label">Total tasks</span><strong id="totalCount">0</strong><span class="stat-foot">All your tasks</span></article>
+      <article class="stat-card"><span class="stat-label">Pending</span><strong id="pendingCount">0</strong><span class="stat-foot">Waiting to start</span></article>
+      <article class="stat-card"><span class="stat-label">In progress</span><strong id="progressCount">0</strong><span class="stat-foot">Currently working</span></article>
+      <article class="stat-card"><span class="stat-label">Completed</span><strong id="completedCount">0</strong><span class="stat-foot">Successfully done</span></article>
+    </section>
+
+    <section class="tasks-panel">
+      <div class="panel-heading"><div><h2>Your tasks</h2><p class="muted">Keep everything organized in one place.</p></div></div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Search tasks by title...">
+        <select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+        <select id="priorityFilter"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select>
+        <select id="sortFilter"><option value="latest">Newest first</option><option value="oldest">Oldest first</option><option value="dueDate">Due date</option></select>
+      </div>
+      <div id="message" class="message" role="status"></div>
+      <div id="taskList" class="task-list"></div>
+    </section>
+    <footer>TaskFlow · Built with HTML, CSS, JavaScript, Node.js & MongoDB</footer>
+  </main>
+
+  <div class="modal hidden" id="taskModal">
+    <form class="modal-card" id="taskForm">
+      <div class="modal-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="formTitle">Create a task</h2></div><button type="button" class="close-btn" id="closeModal">×</button></div>
+      <label>Task title <input id="title" required maxlength="120" placeholder="e.g. Complete assignment"></label>
+      <label>Description <textarea id="description" rows="3" placeholder="Add a short description (optional)"></textarea></label>
+      <div class="form-row">
+        <label>Status <select id="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+        <label>Priority <select id="priority"><option>Medium</option><option>Low</option><option>High</option></select></label>
+      </div>
+      <label>Due date <input id="dueDate" type="date"></label>
+      <div class="form-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button class="primary-btn" type="submit" id="saveBtn">Save task</button></div>
+    </form>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
